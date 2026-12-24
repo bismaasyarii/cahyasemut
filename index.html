@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Perjuangan Semut — Petualangan Semut Kecil</title>
+  <meta name="description" content="Perjuangan Semut: game petualangan seekor semut kecil. Kumpulkan makanan, besarkan koloni, lindungi sarang dari semut merah dan Kumbang Raja, dan raih gelar Pahlawan Halaman!">
+  <meta name="theme-color" content="#1f6b43">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app" data-panel="play">
+    <header id="hud" aria-label="Status permainan">
+      <div class="hud-row">
+        <button class="hud-chapter" id="hud-chapter" title="Buka buku misi">
+          <span class="hud-ch-ico" id="hud-ch-ico">🐜</span>
+          <span class="hud-ch-txt"><b id="hud-ch-no">Bab 1/10</b><span id="hud-ch-title">Semut Kecil Berangkat</span></span>
+        </button>
+        <div class="hud-env">
+          <span class="hud-chip" id="hud-weather" title="Cuaca">☀️</span>
+          <span class="hud-chip" id="hud-clock" title="Waktu">🌅 Pagi</span>
+        </div>
+      </div>
+      <div class="hud-row hud-res">
+        <span class="chip chip-food" id="hud-food-chip" title="Makanan sarang">🍞 <b id="hud-food">10</b><small id="hud-food-cap">/80</small></span>
+        <span class="chip chip-leaves" title="Daun (bahan bangunan)">🍃 <b id="hud-leaves">0</b></span>
+        <span class="chip chip-pop" title="Jumlah semut koloni">🐜 <b id="hud-pop">3</b></span>
+        <span class="chip chip-hp" id="hud-hp-chip" title="Nyawa Kecil">❤️ <b id="hud-hp">100</b></span>
+        <span class="chip chip-nest" id="hud-nest-chip" title="Ketahanan sarang">🛡️ <b id="hud-nest">100</b></span>
+      </div>
+    </header>
+
+    <main id="stage">
+      <section id="view-play" class="view active" aria-label="Halaman permainan">
+        <canvas id="game-canvas"></canvas>
+        <div id="tracker" class="tracker" title="Buka buku misi"></div>
+        <canvas id="minimap" width="264" height="192" aria-label="Peta mini"></canvas>
+        <div id="boss-bar" class="boss-bar" hidden>
+          <span class="boss-name" id="boss-name">Kumbang Raja</span>
+          <div class="boss-track"><i id="boss-fill"></i></div>
+        </div>
+        <div id="banner" class="banner" role="status" aria-live="polite"></div>
+        <div id="desktop-hint" class="desktop-hint">🕹️ WASD / Panah = jalan &nbsp;·&nbsp; Spasi = gigit</div>
+        <div id="joystick" class="joystick" hidden><div class="joy-ring"></div><div class="joy-knob" id="joy-knob"></div></div>
+        <button id="btn-attack" class="btn-attack" aria-label="Gigit musuh">
+          <span class="atk-ico">⚔️</span>
+          <span class="atk-label">GIGIT</span>
+        </button>
+      </section>
+
+      <section id="view-panel" class="view panel-view" aria-label="Panel permainan">
+        <div id="panel-content"></div>
+      </section>
+    </main>
+
+    <nav id="bottom-nav" aria-label="Navigasi utama">
+      <button class="nav-btn active" data-nav="play"><span class="nav-ico">🐜</span><span>Halaman</span><span class="nav-badge" id="badge-play" hidden>!</span></button>
+      <button class="nav-btn" data-nav="koloni"><span class="nav-ico">🏰</span><span>Koloni</span><span class="nav-badge" id="badge-koloni" hidden>↑</span></button>
+      <button class="nav-btn" data-nav="misi"><span class="nav-ico">📜</span><span>Misi</span></button>
+      <button class="nav-btn" data-nav="menu"><span class="nav-ico">⚙️</span><span>Menu</span></button>
+    </nav>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "Perjuangan Semut — Petualangan Semut Kecil",
+  "short_name": "Perjuangan Semut",
+  "description": "Game petualangan seekor semut kecil: kumpulkan makanan, besarkan koloni, lindungi sarang dari semut merah dan raja kumbang.",
+  "lang": "id",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#163d27",
+  "theme_color": "#1f6b43",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
